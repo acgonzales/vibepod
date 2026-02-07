@@ -3,18 +3,17 @@ services:
     build:
       dockerfile: Dockerfile
       context: .
-    environment:
-      - DEFAULT_USER_PASSWORD=password
-      - OPENCODE_SERVER_PASSWORD=password
-    ports:
-      - "2222:22"
-      - "8080:80"
+    # environment:
+    #   - DEFAULT_USER_PASSWORD=password
+    #   - OPENCODE_SERVER_PASSWORD=password
     volumes:
-      - ./workspace:/home/vibepod/workspace
+      - workspace:/home/vibepod/workspace
       - opencode-config:/home/vibepod/.config/opencode
       - opencode-share:/home/vibepod/.local/share/opencode
       - caddy-config:/etc/caddy
 volumes:
+  workspace:
+    driver: local
   opencode-config: 
     driver: local
   opencode-share:
