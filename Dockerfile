@@ -53,4 +53,6 @@ RUN chmod +x /entrypoint.sh
 EXPOSE 22 80
 WORKDIR /home/vibepod/workspace
 
+USER vibepod
+
 ENTRYPOINT ["/entrypoint.sh"]
