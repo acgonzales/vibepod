@@ -4,12 +4,12 @@
 }
 
 :80 {
-    @opencode host opencode.localhost opencode.*
+    @opencode header_regexp Host (?i)^opencode\.
     handle @opencode {
         reverse_proxy localhost:8000
     }
 
     handle {
-        respond "App not found" 404
+        respond "App not found. Host received: {http.request.host}" 404
     }
 }
