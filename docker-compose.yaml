@@ -13,6 +13,7 @@ services:
       - opencode-config:/home/vibepod/.config/opencode
       - opencode-share:/home/vibepod/.local/share/opencode
       - caddy-config:/etc/caddy
+      - ssh-keys:/home/vibepod/.ssh
 volumes:
   workspace:
     driver: local
@@ -21,4 +22,6 @@ volumes:
   opencode-share:
     driver: local
   caddy-config:
+    driver: local
+  ssh-keys:
     driver: local

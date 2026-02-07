@@ -7,9 +7,6 @@ else
     echo "No PASSWORD set"
 fi
 
-# echo "Fixing workspace permissions..."
-# chown -R vibepod:vibepod /home/vibepod/workspace
-
 /usr/sbin/sshd
 
 if [ ! -f /etc/caddy/Caddyfile ]; then
@@ -17,9 +14,13 @@ if [ ! -f /etc/caddy/Caddyfile ]; then
     cp /etc/caddy/Caddyfile.default /etc/caddy/Caddyfile
 fi
 
-echo "Starting Caddy..."
-caddy start --config /etc/caddy/Caddyfile
+chown -R vibepod:vibepod /etc/caddy
+chown -R vibepod:vibepod ~/.local/share/opencode
+
+echo "Starting opencode web..."
+opencode web --port 8000 --hostname 0.0.0.0 &
 
 echo "Vibepod is ready"
 
-opencode web --port 8000 --hostname 0.0.0.0
+echo "Starting Caddy..."
+caddy run --config /etc/caddy/Caddyfile
