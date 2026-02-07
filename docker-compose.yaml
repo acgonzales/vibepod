@@ -3,6 +3,8 @@ services:
     build:
       dockerfile: Dockerfile
       context: .
+    ports:
+      - "2222:22"
     environment:
       - DEFAULT_USER_PASSWORD=${DEFAULT_USER_PASSWORD}
       - OPENCODE_SERVER_PASSWORD=${OPENCODE_SERVER_PASSWORD}
