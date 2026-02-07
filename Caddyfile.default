@@ -1,0 +1,15 @@
+{
+    auto_https off
+    admin off
+}
+
+:80 {
+    @opencode host opencode.localhost opencode.*
+    handle @opencode {
+        reverse_proxy localhost:8000
+    }
+
+    handle {
+        respond "App not found" 404
+    }
+}
