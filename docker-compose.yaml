@@ -3,9 +3,9 @@ services:
     build:
       dockerfile: Dockerfile
       context: .
-    # environment:
-    #   - DEFAULT_USER_PASSWORD=password
-    #   - OPENCODE_SERVER_PASSWORD=password
+    environment:
+      - DEFAULT_USER_PASSWORD=${DEFAULT_USER_PASSWORD}
+      - OPENCODE_SERVER_PASSWORD=${OPENCODE_SERVER_PASSWORD}
     volumes:
       - workspace:/home/vibepod/workspace
       - opencode-config:/home/vibepod/.config/opencode
