@@ -14,8 +14,6 @@ RUN apt-get update && apt-get install -y \
     build-essential \
     python3 \
     python3-pip \
-    nodejs \
-    npm \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
@@ -37,12 +35,21 @@ RUN mkdir -p /home/vibepod/.ssh && \
 RUN mkdir -p /home/vibepod/workspace && \
     chown vibepod:vibepod /home/vibepod/workspace
 
+RUN mkdir -m 0755 /nix && chown vibepod:vibepod /nix
+
 USER vibepod
+
+RUN curl -L https://nixos.org/nix/install | sh -s -- --no-daemon
+
+RUN mkdir -p /home/vibepod/.config/nix && \
+    echo "experimental-features = nix-command flakes" >> /home/vibepod/.config/nix/nix.conf && \
+    echo "sandbox = false" >> /home/vibepod/.config/nix/nix.conf
 
 RUN uv python install --default
 
 RUN curl -fsSL https://opencode.ai/install | bash
-ENV PATH="/home/vibepod/.opencode/bin:${PATH}"
+
+ENV PATH="/home/vibepod/.nix-profile/bin:/home/vibepod/.opencode/bin:${PATH}"
 
 USER root
 
